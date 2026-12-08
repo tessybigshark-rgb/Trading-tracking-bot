@@ -1,0 +1,14 @@
+[Unit]
+Description=Pump.fun Tracker Bot
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/pumpfun-tracker-bot
+EnvironmentFile=/home/ubuntu/pumpfun-tracker-bot/.env
+ExecStart=/home/ubuntu/pumpfun-tracker-bot/venv/bin/python bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
