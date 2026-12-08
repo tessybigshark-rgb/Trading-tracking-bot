@@ -72,7 +72,7 @@ A Telegram bot that tracks Pump.fun memecoin prices, bonding curve progress, wat
 ### 1. Clone the repo
 
 ```bash
-git clone <your-repo-url> pumpfun-tracker-bot
+git clone https://github.com/tessybigshark-rgb/Trading-tracking-bot.git 
 cd pumpfun-tracker-bot
 
 
