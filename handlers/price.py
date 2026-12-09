@@ -1,5 +1,5 @@
 from telegram import Update
-from telegram.ext import ContextTypes
+from telegram.ext import ContextTypes, CommandHandler
 from utils.pump import get_token_info
 from config import SOLANA_RPC_URL
 
