@@ -1,3 +1,4 @@
+import os
 import logging
 from telegram import Update
 from telegram.ext import ApplicationBuilder, ContextTypes, TypeHandler, ApplicationHandlerStop
@@ -11,6 +12,37 @@ logger = logging.getLogger(__name__)
 
 # Simple sliding window rate limit (per user, 5 requests per minute)
 USER_HITS = {}
+
+def main() -> None:
+    init_db()
+    app = ApplicationBuilder().token(TELEGRAM_BOT_TOKEN).build()
+
+    # ... your handler registrations remain unchanged ...
+
+    app.job_queue.run_repeating(check_alerts, interval=30, first=10)
+
+    # Render deployment critical: use Webhook mode
+    port = int(os.environ.get("PORT", 10000))  # Render will automatically inject PORT
+    render_url = os.environ.get("RENDER_EXTERNAL_URL")  # Render automatically provides external URL
+    
+    if render_url:
+        # Production environment (Render)
+        webhook_url = f"{render_url}/webhook"
+        logger.info(f"Starting webhook on port {port}, URL: {webhook_url}")
+        app.run_webhook(
+            listen="0.0.0.0",
+            port=port,
+            url_path="webhook",
+            webhook_url=webhook_url,
+            drop_pending_updates=True,
+        )
+    else:
+        # Local development still uses polling
+        logger.info("RENDER_EXTERNAL_URL not found, falling back to polling.")
+        app.run_polling(allowed_updates=Update.ALL_TYPES)
+        
+
+
 
 async def rate_limiter(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.effective_user or not update.message or not update.message.text:
