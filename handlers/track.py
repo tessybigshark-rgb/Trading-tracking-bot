@@ -1,6 +1,8 @@
+import sqlite3
 from telegram import Update
-from telegram.ext import ContextTypes
+from telegram.ext import ContextTypes, CommandHandler
 from database import get_db
+
 
 async def track(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not context.args:
