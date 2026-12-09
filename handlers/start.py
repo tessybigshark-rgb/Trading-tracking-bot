@@ -1,5 +1,9 @@
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
-from telegram.ext import ContextTypes, CallbackQueryHandler
+from telegram.ext import (
+    ContextTypes,
+    CommandHandler,          # ← must be here
+    CallbackQueryHandler,
+)
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = [
