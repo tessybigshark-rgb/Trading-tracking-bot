@@ -1,6 +1,9 @@
-from telegram import Update
-from telegram.ext import ContextTypes, CommandHandler
-from database import get_db
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram.ext import (
+    ContextTypes,
+    CommandHandler,
+    CallbackQueryHandler,
+)
 
 
 async def alert(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
